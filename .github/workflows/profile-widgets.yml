@@ -38,6 +38,7 @@ jobs:
         env:
           USER_NAME: ${{ github.repository_owner }}
         run: |
+          sudo chown -R "$(id -u):$(id -g)" dist   # snk writes dist/ as root
           mkdir -p dist/widgets
           fetch() {
             name="$1"; url="$2"
